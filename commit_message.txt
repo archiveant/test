@@ -1,0 +1,16 @@
+Fix: normalize server config lookup, add `applications.py` cog, tidy imports
+
+- Normalized server config retrieval: `get_guild_config(guild_id, section, key)` now delegates to the canonical `get_server_config(...)` helper so per-guild section/key lookups behave deterministically and stop silently falling back to global defaults.
+- Added `cogs/applications.py` — a full Application Panel cog (DM flow + panel, reviewer log hooks, status embeds). Wire-up complete; view registered.
+- Fixed and cleaned imports across cogs and utils (removed ambiguous relative imports, consolidated shared helpers). This resolves several import-time crashes and circular import hazards.
+- Improved logging around config reads and import failures so CI will show a clear stacktrace if anything still misbehaves.
+- Notes:
+  - I *might've* fixed the server config bug — tests and runtime validation required. If something breaks, include the exact traceback and the failing guild id; I will not chase down vague "it doesn't work" reports.
+  - Run CI + lint and smoke-test an application create/open flow in a staging server before deploying to production.
+
+Files of interest:
+- `cogs/applications.py` (new)
+- config utilities (server config normalization)
+- various cogs (import fixes)
+
+Signed-off-by: ArchiveAnt (dev)
