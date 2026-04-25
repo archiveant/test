@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cheefqueef // upload tracker</title>
+    <meta name="description" content="Black minimal SoundCloud tracker for artist cheefqueef." />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="grid-overlay" aria-hidden="true"></div>
+
+    <main class="layout">
+      <header class="hero">
+        <p class="tag">artist monitor</p>
+        <h1>cheefqueef</h1>
+        <p class="sub">Minimal black dashboard tracking new SoundCloud uploads in near real-time.</p>
+        <div class="hero-actions">
+          <a id="profileLink" class="btn" href="https://m.soundcloud.com/cheefqueef" target="_blank" rel="noreferrer">Open SoundCloud</a>
+          <button id="refreshBtn" class="btn btn-secondary" type="button">Refresh</button>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>New uploads</h2>
+          <p id="lastSync">Syncing…</p>
+        </div>
+        <div id="newUploads" class="card-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Latest tracks</h2>
+          <p id="knownTotal"></p>
+        </div>
+        <div id="latestUploads" class="card-grid"></div>
+      </section>
+
+      <p id="warning" class="warning" hidden></p>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
