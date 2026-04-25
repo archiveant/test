@@ -1,0 +1,12 @@
+{
+  "name": "cheefqueef-tracker",
+  "version": "1.0.0",
+  "description": "Minimal black-themed SoundCloud upload tracker for cheefqueef",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
